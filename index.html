@@ -31,6 +31,12 @@ li:before{content:"✦";position:absolute;left:0;color:var(--oro);font-size:13px
 .btn{display:block;text-align:center;text-decoration:none;font-weight:600;border-radius:99px;padding:15px 18px;margin-top:12px;font-size:17px}
 .btn.main{background:var(--rosa);color:var(--noche)}
 .btn.alt{border:1px solid #efe2d655;color:var(--piel)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .btn{margin-top:10px;font-size:15px;padding:13px 8px}
+.grupo{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-top:18px}
+.transf{display:none;background:#ffffff0d;border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;white-space:pre-line}
+.transf.on{display:block}
+.transf a{color:var(--rosa)}
 .btn.wa{border:1px solid var(--oro);color:var(--oro)}
 .pasos{counter-reset:p;margin-top:10px}
 .pasos p{font-size:15px;margin:4px 0}
@@ -63,8 +69,7 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
   </ul>
   <p class="precio">$608 MXN <small>· 30 USD</small></p>
   <p class="nota">Lo recibís en tu email en 24 a 48 horas.</p>
-  <a class="btn main" data-pay="ID_MP" href="#">Pagar con tarjeta u OXXO</a>
-  <a class="btn alt" href="https://shop.beacons.ai/jesfiorimanti/3d83b822-6d9b-4afd-b643-da06baf3b007">Pagar con PayPal (otros países)</a>
+  <div class="pagos" data-prod="ID"></div>
   <div class="pasos">
     <p>1. Pagás. &nbsp;2. Completás un formulario corto. &nbsp;3. Te llega a tu email.</p>
   </div>
@@ -76,11 +81,10 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
   <h2>Limpieza energética</h2>
   <p class="lead">Para volver a sentirte liviana.</p>
   <p>¿Cansancio que no se va con dormir? ¿Todo trabado al mismo tiempo? Muchas veces no es tu energía: es lo que absorbiste de otras personas o de una situación que te desbordó. A través del escaneo energético veo dónde está la carga, limpio y sello tu campo, y te doy pautas para sostenerlo.</p>
-  <p class="precio">$990 MXN</p>
+  <p class="precio">$999 MXN</p>
   <p class="nota">Online, por videollamada, desde cualquier país.</p>
-  <a class="btn main" data-pay="LIMPIEZA_MP" href="#">Pagar con tarjeta u OXXO</a>
-  <a class="btn alt" href="https://shop.beacons.ai/jesfiorimanti/d66fee9d-ce4a-4171-868c-e5a1d52582ed">Elegir día y pagar con PayPal</a>
-  <p class="nota" style="margin-top:10px">Si pagás con tarjeta u OXXO, te escribo para agendar el día que te quede mejor.</p>
+  <div class="pagos" data-prod="LIMPIEZA"></div>
+  <p class="nota" style="margin-top:10px">Después de pagar, te escribo para agendar el día que te quede mejor.</p>
 </section>
 
 <!-- 3 · ÚTERO Y DINERO -->
@@ -96,8 +100,10 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
   </ul>
   <p class="precio">$9,000 MXN <small>· o 3 pagos de $3,300</small></p>
   <p class="nota">Desde fuera de México: 460 USD o 3 pagos de 170 USD. Precio de fundadora.</p>
-  <a class="btn main" data-pay="UYD_1_MP" href="#">Pagar en 1 pago</a>
-  <a class="btn alt" data-pay="UYD_3_MP" href="#">Pagar el primero de 3 pagos</a>
+  <p class="grupo">En 1 pago</p>
+  <div class="pagos" data-prod="UYD1"></div>
+  <p class="grupo">En 3 pagos (hoy pagás el primero)</p>
+  <div class="pagos" data-prod="UYD3"></div>
   <a class="btn wa" href="https://wa.me/529841069953?text=Hola%20Jess%2C%20quiero%20saber%20m%C3%A1s%20de%20%C3%9Atero%20y%20Dinero%20%F0%9F%A4%8D">¿Tenés dudas? Escribime por WhatsApp</a>
 </section>
 
@@ -114,20 +120,38 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
 </div>
 
 <script>
-/* ⚙️ LINKS DE PAGO: pegar acá los links de Mercado Pago cuando estén listos.
-   Si un link está vacío, el botón abre WhatsApp para pagar por ahí. */
-const LINKS = {
-  ID_MP: "",
-  LIMPIEZA_MP: "",
-  UYD_1_MP: "",
-  UYD_3_MP: ""
+/* ⚙️ LINKS DE PAGO · pegar acá los links cuando estén listos.
+   Si un link está vacío, ese botón abre WhatsApp con un mensaje listo para pagar por ahí. */
+const PAGOS = {
+  ID:       { nombre: "el ID del Alma",            mx: "", ar: "", paypal: "https://shop.beacons.ai/jesfiorimanti/3d83b822-6d9b-4afd-b643-da06baf3b007" },
+  LIMPIEZA: { nombre: "una limpieza energética",   mx: "", ar: "", paypal: "https://shop.beacons.ai/jesfiorimanti/d66fee9d-ce4a-4171-868c-e5a1d52582ed" },
+  UYD1:     { nombre: "Útero y Dinero (1 pago)",   mx: "", ar: "", paypal: "" },
+  UYD3:     { nombre: "Útero y Dinero (3 pagos)",  mx: "", ar: "", paypal: "" }
+};
+/* Datos para transferencia (CLABE / alias / CBU). Si quedan vacíos, el botón abre WhatsApp. */
+const TRANSFERENCIA = {
+  mx: "",   // ej.: "Banco · CLABE 000000000000000000 · a nombre de …"
+  ar: ""    // ej.: "Alias: …  ·  CBU/CVU: …  ·  a nombre de …"
 };
 const WA = "https://wa.me/529841069953?text=";
-const nombres = {ID_MP:"el ID del Alma", LIMPIEZA_MP:"una limpieza energética", UYD_1_MP:"Útero y Dinero (1 pago)", UYD_3_MP:"Útero y Dinero (3 pagos)"};
-document.querySelectorAll("[data-pay]").forEach(a=>{
-  const k=a.dataset.pay;
-  a.href = LINKS[k] || WA + encodeURIComponent("Hola Jess, quiero pagar " + nombres[k] + " 🤍");
-  a.target="_blank"; a.rel="noopener";
+const wa = t => WA + encodeURIComponent(t);
+document.querySelectorAll(".pagos").forEach(box=>{
+  const k = box.dataset.prod, p = PAGOS[k];
+  const link = (url, como) => url || wa("Hola Jess, quiero pagar " + p.nombre + " " + como + " 🤍");
+  const datos = [TRANSFERENCIA.mx && "🇲🇽 México\n" + TRANSFERENCIA.mx, TRANSFERENCIA.ar && "🇦🇷 Argentina\n" + TRANSFERENCIA.ar].filter(Boolean).join("\n\n");
+  box.innerHTML = `
+    <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
+    <div class="grid">
+      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 Argentina</a>
+      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal</a>
+    </div>
+    <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
+    <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.</div>`;
+  const b = box.querySelector("[data-t]"), panel = box.querySelector(".transf");
+  b.addEventListener("click", e=>{
+    if (!datos){ b.target="_blank"; b.href = wa("Hola Jess, quiero pagar " + p.nombre + " por transferencia. ¿Me pasás los datos? 🤍"); return; }
+    e.preventDefault(); panel.classList.toggle("on");
+  });
 });
 </script>
 </body>
