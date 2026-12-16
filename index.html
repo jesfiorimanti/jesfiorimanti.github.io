@@ -37,6 +37,7 @@ li:before{content:"✦";position:absolute;left:0;color:var(--oro);font-size:13px
 .transf{display:none;background:#ffffff0d;border-radius:14px;padding:14px 16px;margin-top:10px;font-size:15px;white-space:pre-line}
 .transf.on{display:block}
 .transf a{color:var(--rosa)}
+.copiar{display:block;width:100%;margin-top:12px;background:var(--oro);color:var(--noche);border:0;border-radius:99px;padding:12px;font:600 15px Outfit,sans-serif;cursor:pointer}
 .btn.wa{border:1px solid var(--oro);color:var(--oro)}
 .pasos{counter-reset:p;margin-top:10px}
 .pasos p{font-size:15px;margin:4px 0}
@@ -130,15 +131,16 @@ const PAGOS = {
 };
 /* Datos para transferencia (CLABE / alias / CBU). Si quedan vacíos, el botón abre WhatsApp. */
 const TRANSFERENCIA = {
-  mx: "",   // ej.: "Banco · CLABE 000000000000000000 · a nombre de …"
+  mx: "DESDE MÉXICO\nTitular: Jesica Soledad Fiorimanti\nBanco: BBVA Bancomer\nCLABE: 012180015904543867\n\nDESDE OTRO PAÍS (Revolut, Wise, tu banco)\nLos mismos datos + SWIFT: BCMRMXMMPYM\nMoneda: pesos mexicanos\nSi te pide la dirección del titular, escribime y te la paso.",
   ar: ""    // ej.: "Alias: …  ·  CBU/CVU: …  ·  a nombre de …"
 };
+const CLABE = "012180015904543867";
 const WA = "https://wa.me/529841069953?text=";
 const wa = t => WA + encodeURIComponent(t);
 document.querySelectorAll(".pagos").forEach(box=>{
   const k = box.dataset.prod, p = PAGOS[k];
   const link = (url, como) => url || wa("Hola Jess, quiero pagar " + p.nombre + " " + como + " 🤍");
-  const datos = [TRANSFERENCIA.mx && "🇲🇽 México\n" + TRANSFERENCIA.mx, TRANSFERENCIA.ar && "🇦🇷 Argentina\n" + TRANSFERENCIA.ar].filter(Boolean).join("\n\n");
+  const datos = [TRANSFERENCIA.mx, TRANSFERENCIA.ar && "🇦🇷 Argentina\n" + TRANSFERENCIA.ar].filter(Boolean).join("\n\n");
   box.innerHTML = `
     <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
     <div class="grid">
@@ -146,11 +148,16 @@ document.querySelectorAll(".pagos").forEach(box=>{
       <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal</a>
     </div>
     <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
-    <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.</div>`;
+    <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.<button class="copiar" type="button">Copiar CLABE</button></div>`;
   const b = box.querySelector("[data-t]"), panel = box.querySelector(".transf");
   b.addEventListener("click", e=>{
     if (!datos){ b.target="_blank"; b.href = wa("Hola Jess, quiero pagar " + p.nombre + " por transferencia. ¿Me pasás los datos? 🤍"); return; }
     e.preventDefault(); panel.classList.toggle("on");
+  });
+  const c = box.querySelector(".copiar");
+  c.addEventListener("click", ()=>{
+    const ok=()=>{c.textContent="¡CLABE copiada! ✓"; setTimeout(()=>c.textContent="Copiar CLABE",2500)};
+    try{ navigator.clipboard.writeText(CLABE).then(ok,()=>prompt("Copiá la CLABE:",CLABE)); }catch(_){ prompt("Copiá la CLABE:",CLABE); }
   });
 });
 </script>
