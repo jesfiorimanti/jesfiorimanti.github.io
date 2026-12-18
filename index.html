@@ -99,13 +99,9 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
     <li>Tu ID del Alma</li>
     <li>La aplicación con meditaciones, subliminales, reprogramación, ejercicios somáticos y danza para cada día</li>
   </ul>
-  <p class="precio">$9,000 MXN <small>· o 3 pagos de $3,300</small></p>
-  <p class="nota">Desde fuera de México: 460 USD o 3 pagos de 170 USD. Precio de fundadora.</p>
-  <p class="grupo">En 1 pago</p>
-  <p class="nota">Desde México, con tarjeta de crédito podés elegir pagarlo en cuotas dentro de Mercado Pago.</p>
+  <p class="precio">$9,000 MXN <small>· 460 USD</small></p>
+  <p class="nota">Precio de fundadora. Con tarjeta de crédito podés pagarlo en cuotas dentro de Mercado Pago.</p>
   <div class="pagos" data-prod="UYD1"></div>
-  <p class="grupo">En 3 pagos (hoy pagás el primero)</p>
-  <div class="pagos" data-prod="UYD3"></div>
   <a class="btn wa" href="https://wa.me/529841069953?text=Hola%20Jess%2C%20quiero%20saber%20m%C3%A1s%20de%20%C3%9Atero%20y%20Dinero%20%F0%9F%A4%8D">¿Tenés dudas? Escribime por WhatsApp</a>
 </section>
 
@@ -122,18 +118,16 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
 </div>
 
 <script>
-/* ⚙️ LINKS DE PAGO · pegar acá los links cuando estén listos.
+/* ⚙️ LINKS DE PAGO (sin Beacons desde el 18-dic; paypal: poner link de paypal.me) · pegar acá los links cuando estén listos.
    Si un link está vacío, ese botón abre WhatsApp con un mensaje listo para pagar por ahí. */
 const PAGOS = {
-  ID:       { nombre: "el ID del Alma",            mx: "https://mpago.la/1V1UP3K", ar: "", paypal: "https://shop.beacons.ai/jesfiorimanti/3d83b822-6d9b-4afd-b643-da06baf3b007" },
-  LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", ar: "", paypal: "https://shop.beacons.ai/jesfiorimanti/d66fee9d-ce4a-4171-868c-e5a1d52582ed" },
-  UYD1:     { nombre: "Útero y Dinero (1 pago)",   mx: "https://mpago.la/2kShctu", ar: "", paypal: "" },
-  UYD3:     { nombre: "Útero y Dinero (3 pagos)",  mx: "", ar: "", paypal: "" }
+  ID:       { nombre: "el ID del Alma",            mx: "https://mpago.la/1V1UP3K", paypal: "" },
+  LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", paypal: "" },
+  UYD1:     { nombre: "Útero y Dinero",            mx: "https://mpago.la/2kShctu", paypal: "" }
 };
 /* Datos para transferencia (CLABE / alias / CBU). Si quedan vacíos, el botón abre WhatsApp. */
 const TRANSFERENCIA = {
   mx: "DESDE MÉXICO\nTitular: Jesica Soledad Fiorimanti\nBanco: BBVA Bancomer\nCLABE: 012180015904543867\n\nDESDE OTRO PAÍS (Revolut, Wise, tu banco)\nLos mismos datos + SWIFT: BCMRMXMMPYM\nMoneda: pesos mexicanos\nSi te pide la dirección del titular, escribime y te la paso.",
-  ar: ""    // ej.: "Alias: …  ·  CBU/CVU: …  ·  a nombre de …"
 };
 const CLABE = "012180015904543867";
 const WA = "https://wa.me/529841069953?text=";
@@ -141,14 +135,13 @@ const wa = t => WA + encodeURIComponent(t);
 document.querySelectorAll(".pagos").forEach(box=>{
   const k = box.dataset.prod, p = PAGOS[k];
   const link = (url, como) => url || wa("Hola Jess, quiero pagar " + p.nombre + " " + como + " 🤍");
-  const datos = [TRANSFERENCIA.mx, TRANSFERENCIA.ar && "🇦🇷 Argentina\n" + TRANSFERENCIA.ar].filter(Boolean).join("\n\n");
+  const datos = [TRANSFERENCIA.mx].filter(Boolean).join("\n\n");
   box.innerHTML = `
     <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
     <div class="grid">
-      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 Argentina</a>
       <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal</a>
+      <a class="btn alt" href="#" data-t>🏦 Transferencia</a>
     </div>
-    <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
     <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.<button class="copiar" type="button">Copiar CLABE</button></div>`;
   const b = box.querySelector("[data-t]"), panel = box.querySelector(".transf");
   b.addEventListener("click", e=>{
