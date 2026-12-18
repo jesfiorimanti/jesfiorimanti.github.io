@@ -100,15 +100,15 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
     <li>La aplicación con meditaciones, subliminales, reprogramación, ejercicios somáticos y danza para cada día</li>
   </ul>
   <p class="precio">$9,000 MXN <small>· 460 USD</small></p>
-  <p class="nota">Precio de fundadora. Con tarjeta de crédito podés pagarlo en cuotas dentro de Mercado Pago.</p>
+  <p class="nota">Precio de fundadora. Con tarjeta de crédito podés pagarlo en cuotas dentro de Mercado Pago (México y Argentina).</p>
   <div class="pagos" data-prod="UYD1"></div>
   <a class="btn wa" href="https://wa.me/529841069953?text=Hola%20Jess%2C%20quiero%20saber%20m%C3%A1s%20de%20%C3%9Atero%20y%20Dinero%20%F0%9F%A4%8D">¿Tenés dudas? Escribime por WhatsApp</a>
 </section>
 
 <section class="card" id="otros-paises">
-  <h2 style="font-size:20px;margin-top:0">¿Estás en Argentina o en otro país?</h2>
-  <p>Podés pagar con <strong>PayPal</strong> o por <strong>transferencia</strong> (Revolut, Wise o tu banco). Si querés pagar en cuotas, lo hacés con tu tarjeta de crédito.</p>
-  <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/529841069953?text=Hola%20Jess%2C%20te%20escribo%20desde%20fuera%20de%20M%C3%A9xico%20y%20quiero%20pagar%20%F0%9F%A4%8D">¿Dudas para pagar? Escribime</a>
+  <h2 style="font-size:20px;margin-top:0">¿Desde dónde pagás?</h2>
+  <p>🇲🇽 <strong>México</strong> y 🇦🇷 <strong>Argentina</strong>: con Mercado Pago, con opción de cuotas con tarjeta de crédito.<br>🌎 <strong>Otro país</strong>: con PayPal o por transferencia (Revolut, Wise o tu banco).</p>
+  <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/529841069953?text=Hola%20Jess%2C%20tengo%20una%20duda%20para%20pagar%20%F0%9F%A4%8D">¿Dudas para pagar? Escribime</a>
 </section>
 
 <p class="sec">Lo que cuentan ellas</p>
@@ -127,9 +127,9 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
 /* ⚙️ LINKS DE PAGO (sin Beacons desde el 18-dic; paypal: poner link de paypal.me) · pegar acá los links cuando estén listos.
    Si un link está vacío, ese botón abre WhatsApp con un mensaje listo para pagar por ahí. */
 const PAGOS = {
-  ID:       { nombre: "el ID del Alma",            mx: "https://mpago.la/1V1UP3K", paypal: "" },
-  LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", paypal: "" },
-  UYD1:     { nombre: "Útero y Dinero",            mx: "https://mpago.la/2kShctu", paypal: "" }
+  ID:       { nombre: "el ID del Alma",            mx: "https://mpago.la/1V1UP3K", ar: "", paypal: "" },
+  LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", ar: "", paypal: "" },
+  UYD1:     { nombre: "Útero y Dinero",            mx: "https://mpago.la/2kShctu", ar: "", paypal: "" }
 };
 /* Datos para transferencia (CLABE / alias / CBU). Si quedan vacíos, el botón abre WhatsApp. */
 const TRANSFERENCIA = {
@@ -145,9 +145,10 @@ document.querySelectorAll(".pagos").forEach(box=>{
   box.innerHTML = `
     <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
     <div class="grid">
+      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 Argentina</a>
       <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal</a>
-      <a class="btn alt" href="#" data-t>🏦 Transferencia</a>
     </div>
+    <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
     <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.<button class="copiar" type="button">Copiar CLABE</button></div>`;
   const b = box.querySelector("[data-t]"), panel = box.querySelector(".transf");
   b.addEventListener("click", e=>{
