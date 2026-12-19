@@ -127,7 +127,7 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
 /* ⚙️ LINKS DE PAGO (sin Beacons desde el 18-dic; paypal: poner link de paypal.me) · pegar acá los links cuando estén listos.
    Si un link está vacío, ese botón abre WhatsApp con un mensaje listo para pagar por ahí. */
 const PAGOS = {
-  ID:       { nombre: "la Carta Numerológica + Registros Akáshicos",            mx: "https://mpago.la/1V1UP3K", ar: "https://mpago.la/2WoUCaw", paypal: "" },
+  ID:       { nombre: "la Carta Numerológica + Registros Akáshicos",            mx: "https://mpago.la/1V1UP3K", ar: "https://mpago.la/2WoUCaw", paypal: "https://www.paypal.com/qrcodes/p2pqrc/9WHZ6KEFSX848", usd: "30 USD" },
   LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", ar: "https://mpago.la/1NmSJHY", paypal: "" },
   UYD1:     { nombre: "Útero y Dinero",            mx: "https://mpago.la/2kShctu", ar: "https://mpago.la/1Y9q7EH", paypal: "" }
 };
@@ -146,7 +146,7 @@ document.querySelectorAll(".pagos").forEach(box=>{
     <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
     <div class="grid">
       <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 Argentina</a>
-      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal</a>
+      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal${p.usd && p.paypal ? " · " + p.usd : ""}</a>
     </div>
     <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
     <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.<button class="copiar" type="button">Copiar CLABE</button></div>`;
