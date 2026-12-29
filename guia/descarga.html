@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tu guía · Tu dinero en 2027</title><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body><div class="wrap">
+<header class="centro"><h1>Abrí tu guía</h1><p class="sub">Poné tu día y tu mes de nacimiento. Con eso busco tu año y tu carta.</p></header>
+<form class="card" id="form">
+  <div class="dos">
+    <div><label for="dia">Día</label><select id="dia"></select></div>
+    <div><label for="mes">Mes</label><select id="mes"></select></div>
+  </div>
+  <button class="btn">Ver mi guía</button>
+</form>
+<section class="card res" id="res" hidden aria-live="polite">
+  <img id="img" alt=""><h2 id="tit"></h2><p class="sub" id="txt"></p>
+  <a class="btn" id="bajar" download>Descargar mi guía</a>
+  <p class="nota" id="aviso" style="color:#fff" hidden></p>
+  <p style="margin-top:22px"><strong>Si querés saber más,</strong> hacemos una sesión de numerología y tarot por videollamada, de 60 minutos, para ver cómo viene la energía de tu año.</p>
+  <a class="btn linea" id="sesion" style="background:transparent;color:#fff;border-color:#fff">Escribirle a Jess por WhatsApp</a>
+</section>
+<section class="card"><h2>¿Cuál fue tu frase?</h2>
+  <p style="margin-top:8px">En tu guía hay una frase que te puede frenar. Cuando la encuentres, dejámela en los comentarios de mi Instagram. Seguro a otra le pasó lo mismo.</p>
+  <a class="btn linea" href="https://instagram.com/jesfiorimanti">Ir a mi Instagram</a></section>
+<section class="card" id="audio"><h2>Tus audios de regalo</h2>
+  <p style="margin-top:8px"><strong>Para el día: Activa tu abundancia.</strong> Dura 5 minutos. Ponelo bajito, de fondo, mientras caminás, trabajás, ordenás o hacés ejercicio.</p>
+  <a class="btn linea" id="spotify" href="https://open.spotify.com/episode/1PcSj7xd4cRYTASd5FQlfJ">Escuchar el audio</a>
+  <p style="margin-top:18px"><strong>Para un rato quieta o antes de dormir: Meditación de la abundancia.</strong> Con auriculares.</p>
+  <a class="btn linea" href="https://open.spotify.com/episode/0c4O2b0AVzFCsEcP4R4PIs">Escuchar la meditación</a>
+  <p style="margin-top:12px">Ninguno mientras manejás.</p></section>
+<p class="sec">Si querés seguir conmigo</p>
+<div id="sesiones"></div>
+<footer><p>Esta guía es una invitación a mirarte. No reemplaza la atención médica, psicológica ni el asesoramiento financiero.</p><p style="margin-top:10px">Jess, tu bruja de confianza · <a href="https://instagram.com/jesfiorimanti">@jesfiorimanti</a></p></footer>
+</div>
+<script>
+/* Carpeta con los 9 PDF. */
+const PDFS = "guias/";
+const WEB = "https://jesfiorimanti.github.io";
+const $ = id => document.getElementById(id);
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIAS = [31,29,31,30,31,30,31,31,30,31,30,31];
+const ANIOS = ["Sembrar|el Mago","Unir|la Sacerdotisa","Brillar|la Emperatriz","Construir|el Emperador","Moverte|el Hierofante","Amar|los Enamorados","Mirar adentro|el Carro","Cosechar|la Fuerza","Cerrar|el Ermitaño"];
+const anio = (d, m) => { let n = [...(d + "" + m + "2027")].reduce((a, c) => a + +c, 0); while (n > 9) n = [...("" + n)].reduce((a, c) => a + +c, 0); return n; };
+$("mes").innerHTML = MESES.map((m, i) => '<option value="' + (i + 1) + '">' + m + "</option>").join("");
+const dias = () => { const v = +$("dia").value || 1, n = DIAS[$("mes").value - 1]; $("dia").innerHTML = Array.from({length: n}, (_, i) => "<option>" + (i + 1) + "</option>").join(""); $("dia").value = Math.min(v, n); };
+dias(); $("mes").addEventListener("change", dias);
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = +$("dia").value, m = +$("mes").value, n = anio(d, m), [nom, carta] = ANIOS[n - 1].split("|");
+  const archivo = "Tu-dinero-en-2027-Ano-" + n + ".pdf";
+  $("img").src = "carta-" + n + ".jpg"; $("img").alt = "Carta de tarot: " + carta;
+  $("tit").textContent = "Año " + n + " · " + nom;
+  $("txt").textContent = "Este año te acompaña " + carta + ".";
+  $("sesion").href = "https://wa.me/529841069953?text=" + encodeURIComponent("Hola Jess, ya leí mi guía. Mi año es el " + n + " y quiero saber más de la sesión de numerología y tarot.");
+  if (PDFS) $("bajar").href = PDFS + archivo;
+  else { $("bajar").removeAttribute("href"); $("bajar").onclick = () => { $("aviso").hidden = false; }; $("aviso").hidden = true; $("aviso").textContent = "Es un borrador: acá se va a descargar " + archivo + "."; }
+  $("res").hidden = false; $("res").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+});
+$("sesiones").innerHTML = [
+  ["carta", "Carta Numerológica + Registros Akáshicos", "Descubrí cómo generar dinero siendo vos.", "La guía te muestra tu año. La carta la hago solo para vos, con tu numerología y tus registros akáshicos."],
+  ["https://wa.me/529841069953?text=" + encodeURIComponent("Hola Jess, ya leí mi guía y quiero saber más de la sesión de numerología y tarot."), "Numerología y tarot", "Para ver cómo viene la energía de tu año.", "Una sesión en vivo conmigo, por videollamada, de 60 minutos. Miramos juntas tu año con más detalle.", "Escribirle a Jess"],
+  ["utero-y-dinero", "Útero y Dinero · 90 días", "Para cortar con lo que aprendiste en tu casa.", "Te acompaño 1 a 1 para que te animes a ganar más, vivir más tranquila y sentirte linda en tu piel."],
+  ["limpieza", "Limpieza energética", "Para volver a sentirte liviana.", "Una sesión online conmigo, por videollamada, desde cualquier país."]
+].map(([id, t, l, p, b]) => '<section class="card"><h2>' + t + '</h2><p class="lead">' + l + "</p><p>" + p + '</p><a class="btn linea" href="' + (b ? id : WEB + "/#" + id) + '">' + (b || "Ver más") + '</a></section>').join("");
+</script></body></html>
