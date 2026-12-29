@@ -56,6 +56,26 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
   <p class="firma">Jess · tu brujicoach de confianza</p>
 </header>
 
+<!-- 0 · LECTURA (borrador 29-dic) -->
+<section class="card" id="lectura">
+  <span class="tag">Por videollamada</span>
+  <h2>Lectura de numerología y tarot</h2>
+  <p class="lead">Ponemos en la mesa todo lo que se viene y todo lo que querés.</p>
+  <p>Qué lindo es sentarse con las cartas y ordenar. Miramos juntas cómo viene tu 2027 según tu numerología y tu tarot. Y antes de despedirnos hacemos una meditación, una respiración, para que las decisiones que vienen las tomes desde la tranquilidad.</p>
+  <ul>
+    <li>Tu numerología: cómo viene la energía de tu año</li>
+    <li>Tu lectura de tarot, con lo que vos querés sobre la mesa</li>
+    <li>Una meditación con respiración para cerrar</li>
+  </ul>
+  <p class="precio">$999 MXN <small>· $80.000 ARS</small></p>
+  <p class="nota">60 minutos conmigo, por videollamada.</p>
+  <div class="pagos" data-prod="LECTURA"></div>
+  <div class="pasos">
+    <p>1. Pagás. &nbsp;2. Elegís tu día y tu hora. &nbsp;3. Te llega el enlace de la videollamada.</p>
+  </div>
+  <a class="btn wa" id="agendar" target="_blank" rel="noopener" href="#">Ya pagué, quiero elegir mi día</a>
+</section>
+
 <!-- 1 · ID DEL ALMA -->
 <section class="card" id="carta">
   <span class="tag">Para empezar</span>
@@ -127,6 +147,7 @@ footer{text-align:center;font-size:13px;color:#efe2d688;margin-top:36px}
 /* ⚙️ LINKS DE PAGO (sin Beacons desde el 18-dic; paypal: poner link de paypal.me) · pegar acá los links cuando estén listos.
    Si un link está vacío, ese botón abre WhatsApp con un mensaje listo para pagar por ahí. */
 const PAGOS = {
+  LECTURA:  { nombre: "la lectura de numerología y tarot", mx: "https://mpago.la/1zebipw", ar: "https://mpago.la/1K4TuUf", sinPaypal: true },
   ID:       { nombre: "la Carta Numerológica + Registros Akáshicos",            mx: "https://mpago.la/1V1UP3K", ar: "https://mpago.la/2WoUCaw", paypal: "https://www.paypal.com/qrcodes/p2pqrc/9WHZ6KEFSX848", usd: "30 USD" },
   LIMPIEZA: { nombre: "una limpieza energética",   mx: "https://mpago.la/269yahk", ar: "https://mpago.la/1NmSJHY", paypal: "https://www.paypal.com/qrcodes/p2pqrc/9WHZ6KEFSX848", usd: "55 USD" },
   UYD1:     { nombre: "Útero y Dinero",            mx: "https://mpago.la/2kShctu", ar: "https://mpago.la/1Y9q7EH", paypal: "https://www.paypal.com/qrcodes/p2pqrc/9WHZ6KEFSX848", usd: "460 USD" }
@@ -138,15 +159,18 @@ const TRANSFERENCIA = {
 const CLABE = "012180015904543867";
 const WA = "https://wa.me/529841069953?text=";
 const wa = t => WA + encodeURIComponent(t);
+/* Enlace para agendar la lectura (Google Calendar). Vacío = abre WhatsApp. */
+const AGENDA = "https://calendar.app.google/jh2fPupX9nBhfszZ7";
+document.getElementById("agendar").href = AGENDA || wa("Hola Jess, ya pagué mi lectura. Quiero elegir mi día 🤍");
 document.querySelectorAll(".pagos").forEach(box=>{
   const k = box.dataset.prod, p = PAGOS[k];
   const link = (url, como) => url || wa("Hola Jess, quiero pagar " + p.nombre + " " + como + " 🤍");
   const datos = [TRANSFERENCIA.mx].filter(Boolean).join("\n\n");
   box.innerHTML = `
     <a class="btn main" target="_blank" rel="noopener" href="${link(p.mx,"con Mercado Pago México")}">🇲🇽 Pagar desde México</a>
-    <div class="grid">
-      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 Argentina</a>
-      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal${p.usd && p.paypal ? " · " + p.usd : ""}</a>
+    <div class="grid"${p.sinPaypal ? ' style="grid-template-columns:1fr"' : ""}>
+      <a class="btn alt" target="_blank" rel="noopener" href="${link(p.ar,"con Mercado Pago Argentina")}">🇦🇷 ${p.sinPaypal ? "Pagar desde Argentina" : "Argentina"}</a>
+      ${p.sinPaypal ? "" : `<a class="btn alt" target="_blank" rel="noopener" href="${link(p.paypal,"con PayPal")}">🌎 PayPal${p.usd && p.paypal ? " · " + p.usd : ""}</a>`}
     </div>
     <a class="btn alt" href="#" data-t>🏦 Pagar por transferencia</a>
     <div class="transf">${datos}\n\nCuando transfieras, <a target="_blank" rel="noopener" href="${wa("Hola Jess, ya transferí para " + p.nombre + ". Te mando el comprobante 🤍")}">mandame el comprobante por WhatsApp</a> y te confirmo.<button class="copiar" type="button">Copiar CLABE</button></div>`;
